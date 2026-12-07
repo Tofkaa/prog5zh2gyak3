@@ -1,0 +1,18 @@
+<h2>Kurzusok</h2>
+
+<table>
+  <thead>
+  <tr>
+    <th scope="col">ID</th>
+    <th scope="col">Név</th>
+  </tr>
+  </thead>
+  <tbody>
+    @for (course of (courses$ | async) ?? []; track course.id) {
+      <tr>
+        <td>{{ course.id }}</td>
+        <td>{{ course.name }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

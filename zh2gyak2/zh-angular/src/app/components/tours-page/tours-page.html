@@ -1,0 +1,13 @@
+<h2>Túrák kezelése</h2>
+<app-tour-form
+  [tour]="selected()"
+  (cancel)="selected.set(null)"
+  (save)="save($event)">
+</app-tour-form>
+@if (tours(); as tours){
+  <app-tour-list [selectedId]="selected()?.id ?? null"
+                 (edit)="selected.set($event)"
+                 (remove)="remove($event)"
+                 [tours]="tours"></app-tour-list>
+}
+

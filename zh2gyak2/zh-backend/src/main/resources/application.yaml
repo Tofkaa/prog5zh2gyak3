@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: turaklub
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5436/turaklub_db
+    username: turaklub_user
+    password: turaklub-demo
+server:
+  port: 8084

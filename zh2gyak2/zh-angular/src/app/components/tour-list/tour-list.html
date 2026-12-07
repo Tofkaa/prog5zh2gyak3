@@ -1,0 +1,30 @@
+<section>
+  <h3>Aktív túrák</h3>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Név</th>
+        <th scope="col">Táv (km)</th>
+        <th scope="col">Műveletek</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for(tour of tours(); track tour.id){
+        <tr [class.selected] ="tour.id === selectedId()">
+          <td>{{tour.id}}</td>
+          <td>{{tour.name}}</td>
+          <td>{{tour.distanceKm}}</td>
+          <td>
+            <button type="button" class="secondary" (click)="edit.emit(tour)">Edit</button>
+            <button type="button" class="secondary" (click)="remove.emit(tour)">Remove</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="2"> No tours yet </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

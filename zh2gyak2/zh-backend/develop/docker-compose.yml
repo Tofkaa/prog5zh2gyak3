@@ -1,0 +1,32 @@
+name: zh2gyak2-f94iky
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: turaklub_user
+      POSTGRES_PASSWORD: turaklub-demo
+    ports:
+      - "5436:5432"
+    volumes:
+      - pgdata18:/var/lib/postgresql
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "turaklub_user", "-d", "turaklub_db" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: ..
+    environment:
+      SPRING_DATASOURCE_URL:  jdbc:postgresql://postgres:5432/turaklub_db
+      SPRING_DATASOURCE_USERNAME: turaklub_user
+      SPRING_DATASOURCE_PASSWORD: turaklub-demo
+    ports:
+      - "8084:8084"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata18:
